@@ -17,6 +17,8 @@ No setup is required. Optionally copy `.env.example` to `.env.local`:
 | `ANTHROPIC_MODEL` | Defaults to `claude-opus-5-5`. A smaller model is plenty for a 60-word reply. |
 | `MASTODON_INSTANCE` | Which server's public hashtag timelines to read. Defaults to `https://mastodon.social`. |
 
+**Claude is optional by design.** The brief asks for thoughtful replies, which is where an LLM helps most, but a paid key should not be needed to run the project. Without `ANTHROPIC_API_KEY` every draft comes from a safe template, clearly labelled, and the rest of the app behaves identically. Verification status: the Claude path is covered by tests with a fake client (success, error, refusal, abort, no key); it has not been run against the live API in this repo.
+
 Offline or demoing? Tick **Sample data** in the Sources box. Those posts are fictional and badged "Sample".
 
 ```bash
