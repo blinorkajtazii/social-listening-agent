@@ -18,7 +18,7 @@
 
 ## Where AI helped, and where it got things wrong
 
-AI wrote the first pass of nearly all the code and tests, and it was fast at scaffolding, boilerplate, regexes and the test matrix. [Add: what you personally reviewed, rewrote and decided.] The useful lesson is where it was wrong, and that I only found out by running against real data:
+AI wrote the first pass of nearly all the code and tests, and it was fast at scaffolding, boilerplate, regexes and the test matrix. I did not just accept its output. I questioned why the drafting step used an LLM at all and decided to keep it optional, so the project runs without a paid key. I compared the structure against an earlier project of mine and asked for the Tech stack, Tradeoffs, Intentionally not implemented and CI sections because they explain my thinking. The useful lesson is where it was wrong, and that I only found out by running against real data:
 
 - **The first 64 tests passed on the first run, and the product was still wrong.** They only checked what the AI had imagined. On live Mastodon data, realtor ads and an Etsy listing scored as strong leads, and adult spam appeared in the results. I added marketing penalties, hard filters and text de-duplication.
 - **Its adult-content filter missed `#pregnantporn`.** A word-boundary regex does not match inside glued-together hashtags. A test written from the live data caught it.
