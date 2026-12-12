@@ -54,7 +54,7 @@ export function LeadCard({ lead, draft, onGenerate, onEdit, onReview }: Props) {
       )}
       {signal?.sensitive && (
         <p role="note" className="mt-2 rounded-md bg-violet-50 px-2 py-1 text-xs text-violet-900">
-          Sensitive moment. Offer condolences only; do not pitch.
+          Sensitive: this person is grieving. Offer condolences only, no pitch and no offer, and consider not replying at all.
         </p>
       )}
 

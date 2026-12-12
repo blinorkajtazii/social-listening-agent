@@ -27,8 +27,8 @@ describe("isFresh", () => {
 
   it("keeps recent posts and drops ones older than the cutoff", () => {
     expect(isFresh(posted("2026-12-11T00:00:00.000Z"), NOW)).toBe(true);
-    expect(isFresh(posted("2026-11-12T00:00:00.000Z"), NOW)).toBe(true); // exactly 30 days
-    expect(isFresh(posted("2026-11-11T23:00:00.000Z"), NOW)).toBe(false);
+    expect(isFresh(posted("2026-11-28T00:00:00.000Z"), NOW)).toBe(true); // exactly 14 days
+    expect(isFresh(posted("2026-11-27T23:00:00.000Z"), NOW)).toBe(false);
     expect(isFresh(posted("2026-03-01T00:00:00.000Z"), NOW)).toBe(false);
   });
 

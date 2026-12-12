@@ -57,7 +57,7 @@ src/
     types.ts                  the domain model, shared by server and client
     keywords.ts               "New baby, #FirstHome" -> ["new baby", "firsthome"]
     signals.ts                life-event rules and scoring. A readable table, not a model
-    filters.ts                hard filters: adult content, duplicates, posts older than 30 days
+    filters.ts                hard filters: adult content, duplicates, posts older than 14 days
     search.ts                 fans out to sources in parallel; one failing source never fails the search
     sources/                  one file per platform, all implementing `SourceProvider`
     drafting/                 prompt, Claude call, template fallback
@@ -68,13 +68,13 @@ src/
 
 - **Public data and official APIs only.** The only external reads are Mastodon's documented public hashtag timelines (no login, no scraping). The only other outbound call is to the Anthropic API to write a draft, and it receives the post text and detected event only: no handle, no link.
 - **Nothing is sent automatically.** There is no code that posts, replies, or messages anyone on any platform. A draft starts as `pending`; a person must read it, optionally edit it, click **Approve & copy**, then post it themselves. Editing an approved draft makes it `pending` again.
-- **Respect the person.** Posts behind a content warning, boosts, bots, adult spam and posts older than 30 days are never shown. Grief posts are flagged "sensitive": the prompt and the template offer condolences only, no pitch.
+- **Respect the person.** Posts behind a content warning, boosts, bots, adult spam and posts older than 14 days are never shown. Grief posts are flagged "sensitive": the prompt and the template offer condolences only, no pitch.
 
 ## Tradeoffs
 
 - **Mastodon only, hashtags only.** Bluesky search returns 403 without an account and Reddit needs approved OAuth, so both are a next step behind `SourceProvider`. The cost is a small audience and no keyword search.
 - **Rules instead of an LLM classifier.** Free, instant, testable, and every score shows its matched phrases. The cost is nuance: it cannot tell a person from a business. An LLM re-ranker is the planned second stage once approve/skip data exists to measure it.
-- **Hard filters instead of ranking low.** Adult content, duplicates, content-warned posts and posts older than 30 days are dropped. The cost is some lost recall, which is the right trade when a wrong lead means contacting a stranger.
+- **Hard filters instead of ranking low.** Adult content, duplicates, content-warned posts and posts older than 14 days are dropped. The cost is some lost recall, which is the right trade when a wrong lead means contacting a stranger.
 - **One Next.js app instead of a separate frontend and API.** The API key stays server-side and types are shared. `lib/` has no Next imports, so it moves to another backend unchanged.
 - **Hooks and a reducer instead of a data library.** Two requests do not justify React Query. The cost is no caching or retries.
 - **Claude with a template fallback.** The tool always works, but a template draft is generic and is labelled as such.

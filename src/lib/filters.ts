@@ -20,7 +20,7 @@ export const normalizeText = (text: string): string => text.normalize("NFKC");
 export const isSuitable = (post: Post): boolean => !UNSUITABLE.test(normalizeText(post.text));
 
 /** Replying to a months-old post is not a genuine conversation, so old posts are dropped. */
-export const MAX_AGE_DAYS = 30;
+export const MAX_AGE_DAYS = 14;
 
 /** `now` is a parameter so callers (and tests) control the clock. Unparseable dates count as stale. */
 export const isFresh = (post: Post, now: number): boolean =>
