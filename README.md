@@ -26,6 +26,15 @@ npm run lint
 npm run build
 ```
 
+## Tech stack
+
+- **Next.js 16** (App Router, route handlers as the backend) with **React 19**
+- **TypeScript** in strict mode
+- **Tailwind CSS 4** for styling, system fonts only
+- **Zod** to validate every API input and every external response
+- **Mastodon public API** as the live data source; **Anthropic SDK** (Claude) for drafting, with a template fallback
+- **Vitest** for unit and route tests; **ESLint**; **GitHub Actions** CI (lint, typecheck, test, build)
+
 ## How it works
 
 ```
@@ -58,6 +67,24 @@ src/
 - **Public data and official APIs only.** The only external reads are Mastodon's documented public hashtag timelines (no login, no scraping). The only other outbound call is to the Anthropic API to write a draft, and it receives the post text and detected event only: no handle, no link.
 - **Nothing is sent automatically.** There is no code that posts, replies, or messages anyone on any platform. A draft starts as `pending`; a person must read it, optionally edit it, click **Approve & copy**, then post it themselves. Editing an approved draft makes it `pending` again.
 - **Respect the person.** Posts behind a content warning, boosts, bots, adult spam and posts older than 30 days are never shown. Grief posts are flagged "sensitive": the prompt and the template offer condolences only, no pitch.
+
+## Tradeoffs
+
+- **Mastodon only, hashtags only.** Bluesky search returns 403 without an account and Reddit needs approved OAuth, so both are a next step behind `SourceProvider`. The cost is a small audience and no keyword search.
+- **Rules instead of an LLM classifier.** Free, instant, testable, and every score shows its matched phrases. The cost is nuance: it cannot tell a person from a business. An LLM re-ranker is the planned second stage once approve/skip data exists to measure it.
+- **Hard filters instead of ranking low.** Adult content, duplicates, content-warned posts and posts older than 30 days are dropped. The cost is some lost recall, which is the right trade when a wrong lead means contacting a stranger.
+- **One Next.js app instead of a separate frontend and API.** The API key stays server-side and types are shared. `lib/` has no Next imports, so it moves to another backend unchanged.
+- **Hooks and a reducer instead of a data library.** Two requests do not justify React Query. The cost is no caching or retries.
+- **Claude with a template fallback.** The tool always works, but a template draft is generic and is labelled as such.
+
+## Intentionally not implemented
+
+- **Sending messages.** Forbidden by the brief. There is no code path that posts or messages anyone.
+- **Persistence, accounts and an audit log.** Review state lives in the page. Deferred until it is clear who reviews and where approved leads should go (the CRM).
+- **Background polling and saved searches.** Searches run on demand; polling needs storage first.
+- **Caching and rate limiting.** Needed before deploying, since the draft route spends an LLM key. Not needed for a local demo.
+- **Scraping or logged-in access.** Public official APIs only.
+- **End-to-end tests.** Unit and route tests cover the logic; a Playwright flow (search, draft, approve) is the next test to add.
 
 ## Known limits
 
